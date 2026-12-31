@@ -1,0 +1,15 @@
+# Build & packaged artifacts (published via GitHub Releases)
+build/
+dist/
+*.jar
+*.zip
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

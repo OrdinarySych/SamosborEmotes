@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "samosbor_emotes",
+  "version": "1.1.4+mc26.3",
+  "name": "Samosbor Emotes",
+  "description": "Soviet-themed radial emote wheel with animated 3D player skin previews for the Samosbor Minecraft server.",
+  "authors": [
+    "OrdinarySych"
+  ],
+  "contact": {
+    "homepage": "https://github.com/OrdinarySych/SamosborEmotes",
+    "sources": "https://github.com/OrdinarySych/SamosborEmotes",
+    "issues": "https://github.com/OrdinarySych/SamosborEmotes/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/samosbor_emotes/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "ru.samosbor.emotes.SamosborEmotesClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": ">=26.3 <26.4",
+    "java": ">=25"
+  }
+}
