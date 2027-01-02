@@ -6,9 +6,9 @@
 [![Release](https://img.shields.io/badge/Release-v1.1.5-orange?style=flat-square)](https://github.com/OrdinarySych/SamosborEmotes/releases/tag/v1.1.5)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)](LICENSE)
 
-Клиентский мод для **Minecraft 26.3 (Fabric)** с радиальным колесом эмоций в советской терминальной стилистике сервера **Самосбор Майнкрафт**, анимированными 3D-превью вашего скина в каждом секторе, подколёсами и автосканером команд.
+Клиентский мод для **Minecraft 26.3 (Fabric)** с радиальным колесом эмоций в советской терминальной стилистике сервера **Самосбор**, анимированными 3D-превью вашего скина в каждом секторе, подколёсами и автосканером команд.
 
-A client-side **Minecraft 26.3 (Fabric)** mod that adds a Soviet industrial radial emote wheel with animated 3D player skin previews in every sector, sub-wheels, and an automatic server command scanner for the **Samosbor** Minecraft server.
+A client-side **Minecraft 26.3 (Fabric)** mod that adds a Soviet industrial radial emote wheel with animated 3D player skin previews in every sector, sub-wheels, and an automatic server command scanner for the **Samosbor** server.
 
 ![Samosbor Emotes Wheel Preview](docs/preview.png)
 
