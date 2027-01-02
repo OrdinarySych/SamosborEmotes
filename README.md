@@ -3,7 +3,7 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-26.3-5fd38d?style=flat-square)](https://github.com/OrdinarySych/SamosborEmotes/releases/latest)
 [![Fabric](https://img.shields.io/badge/Fabric-Loader%20%E2%89%A50.20.1-e5a93c?style=flat-square)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-25-4c8bf5?style=flat-square)](https://adoptium.net/)
-[![Release](https://img.shields.io/badge/Release-v1.1.4-orange?style=flat-square)](https://github.com/OrdinarySych/SamosborEmotes/releases/tag/v1.1.4)
+[![Release](https://img.shields.io/badge/Release-v1.1.5-orange?style=flat-square)](https://github.com/OrdinarySych/SamosborEmotes/releases/tag/v1.1.5)
 [![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)](LICENSE)
 
 Клиентский мод для **Minecraft 26.3 (Fabric)** с радиальным колесом эмоций в советской терминальной стилистике сервера **Самосбор Майнкрафт**, анимированными 3D-превью вашего скина в каждом секторе, подколёсами и автосканером команд.
@@ -14,13 +14,13 @@ A client-side **Minecraft 26.3 (Fabric)** mod that adds a Soviet industrial radi
 
 ---
 
-## Скачать / Download (v1.1.4)
+## Скачать / Download (v1.1.5)
 
 Актуальный файл публикуется в разделе **[Releases](https://github.com/OrdinarySych/SamosborEmotes/releases/latest)**:
 
 | Файл | Назначение |
 | --- | --- |
-| [`samosbor-emotes-1.1.4+mc26.3.jar`](https://github.com/OrdinarySych/SamosborEmotes/releases/download/v1.1.4/samosbor-emotes-1.1.4+mc26.3.jar) | Клиентский мод (положить в папку `mods/`). |
+| [`samosbor-emotes-1.1.5+mc26.3.jar`](https://github.com/OrdinarySych/SamosborEmotes/releases/download/v1.1.5/samosbor-emotes-1.1.5+mc26.3.jar) | Клиентский мод (положить в папку `mods/`). |
 
 ## Требования / Requirements
 
@@ -36,7 +36,7 @@ A client-side **Minecraft 26.3 (Fabric)** mod that adds a Soviet industrial radi
 
 - **Советское колесо эмоций (`КПГХ`)**: процедурный SDF-сглаженный атлас с оливковым стальным ободом, винтами, ЭЛТ-экраном, янтарной подсветкой сектора и терракотовым ободом для подколёс.
 - **Живые 3D-превью вашего скина в каждом секторе**: поддержка wide/slim моделей и второго слоя одежды.
-- **Плавные анимации из реплея сервера**: 7 записанных скелетных клипов с кватернионной SLERP-интерполяцией (помахать, танцы `kokovin93` и `za_dengi`, позы «притвориться мёртвым», «славить солнце», «четвереньки», аплодисменты), а также процедурные анимации для остальных жестов.
+- **Плавные анимации из реплея сервера**: 7 записанных скелетных клипов с кватернионной SLERP-интерполяцией (помахать, танцы `kokovin93` и `za_dengi`, позы «притвориться мёртвым», «славить солнце», «четвереньки», аплодисменты `искренне` и `саркастично`), а также процедурные анимации для остальных жестов.
 - **Основное колесо и подколёса**: одиночные эмоции срабатывают сразу, группы (`▸N`) раскрывают варианты, совместные социальные команды отмечены бейджем `×2`.
 - **Простое управление по кликам**: нажал `G` → кликнул по сектору → кликнул по варианту.
 - **Автосканер команд сервера**: `/emotewheel scan` (или `/колесо scan`) считывает Brigadier и Tab-подсказки, отфильтровывает ники игроков и сохраняет результат в `config/samosbor-emotes/emotes.json`.

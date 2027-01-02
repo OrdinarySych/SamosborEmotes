@@ -85,7 +85,7 @@ public final class EmoteWheelTest {
 
     private static void testConfigV2AndMigration() throws IOException {
         EmoteConfig def = EmoteConfig.createDefault();
-        assert def.configVersion == 3;
+        assert def.configVersion == 4;
         assert def.entries.size() == 8;
         EmoteEntry wave = def.entries.getFirst();
         assert "помахать".equals(wave.command);
@@ -93,48 +93,54 @@ public final class EmoteWheelTest {
         assert "rec_wave".equals(wave.animation);
 
         EmoteEntry clap = def.entries.stream().filter(e -> "clap".equals(e.id)).findFirst().orElseThrow();
-        assert !clap.isGroup() : "Clap must be a direct leaf with no variants";
-        assert "хлопать".equals(clap.command);
-        assert "rec_clap".equals(clap.animation);
+        assert clap.isGroup() : "Clap must be a sub-wheel group";
+        assert clap.children.size() == 2 : "Clap must have 2 variants";
+        assert "хлопать искренне".equals(clap.children.get(0).command);
+        assert "rec_clap".equals(clap.children.get(0).animation);
+        assert "хлопать саркастично".equals(clap.children.get(1).command);
+        assert "rec_clap_sarcastic".equals(clap.children.get(1).animation);
 
         EmoteEntry hug = def.entries.stream().filter(e -> "hug".equals(e.id)).findFirst().orElseThrow();
         EmoteEntry sex = def.entries.stream().filter(e -> "sex".equals(e.id)).findFirst().orElseThrow();
         assert hug.duo : "Hug must be marked as duo";
         assert sex.duo : "Sex must be marked as duo";
 
-        // Ensure scanner merge never turns /хлопать back into a sub-wheel.
+        // Ensure scanner merge still protects leaf-only /помахать while allowing /хлопать variants.
         EmoteConfig scanCfg = EmoteConfig.createDefault();
         scanCfg.mergeScannedCommands(
                 Set.of("хлопать", "помахать", "обнять", "секс"),
-                Map.of("хлопать", List.of("искренне", "саркастично"))
+                Map.of(
+                        "помахать", List.of("1", "2"),
+                        "хлопать", List.of("искренне", "саркастично", "медленно")
+                )
         );
+        EmoteEntry waveAfter = scanCfg.entries.stream().filter(e -> "wave".equals(e.id)).findFirst().orElseThrow();
+        assert !waveAfter.isGroup() : "Leaf-only /помахать must not gain children from scan";
         EmoteEntry clapAfter = scanCfg.entries.stream().filter(e -> "clap".equals(e.id)).findFirst().orElseThrow();
-        assert !clapAfter.isGroup() : "Leaf-only /хлопать must not gain children from scan";
+        assert clapAfter.isGroup() && clapAfter.children.size() == 3 : "Expected /хлопать to accept scanned variants";
 
-        // Simulate v2 config on disk with old clap group and a custom entry.
-        String v2Json = """
+        // Simulate v3 config on disk with leaf clap and a custom entry.
+        String v3Json = """
                 {
-                  "configVersion": 2,
+                  "configVersion": 3,
                   "autoScanOnJoin": false,
                   "showCommandInHub": true,
                   "wheelScale": 1.15,
                   "entries": [
-                    { "id": "clap", "label": "Хлопать", "command": "хлопать", "animation": "rec_clap", "children": [
-                      { "id": "clap_1", "label": "Искренне", "command": "хлопать искренне", "animation": "rec_clap", "children": [] }
-                    ] },
+                    { "id": "clap", "label": "Хлопать", "command": "хлопать", "animation": "rec_clap", "children": [] },
                     { "id": "custom_abc", "label": "Моя команда", "command": "я", "animation": "idle", "children": [] }
                   ]
                 }
                 """;
-        Path tmp = Files.createTempFile("emotes_v2_", ".json");
+        Path tmp = Files.createTempFile("emotes_v3_", ".json");
         try {
-            Files.writeString(tmp, v2Json);
+            Files.writeString(tmp, v3Json);
             EmoteConfig migrated = EmoteConfig.load(tmp);
-            assert migrated.configVersion == 3;
+            assert migrated.configVersion == 4;
             assert !migrated.autoScanOnJoin;
             assert Math.abs(migrated.wheelScale - 1.15f) < 1e-4;
             assert migrated.entries.stream().anyMatch(e -> "custom_abc".equals(e.id));
-            assert migrated.entries.stream().anyMatch(e -> "clap".equals(e.id) && !e.isGroup());
+            assert migrated.entries.stream().anyMatch(e -> "clap".equals(e.id) && e.isGroup() && e.children.size() == 2);
             assert migrated.entries.stream().anyMatch(e -> "hug".equals(e.id) && e.duo);
             assert migrated.entries.stream().anyMatch(e -> "sex".equals(e.id) && e.duo);
         } finally {

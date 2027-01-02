@@ -40,11 +40,11 @@ public final class EmoteConfig {
             List.of("эмоция", "эмоции", "emote")
     );
 
-    public static final int CURRENT_VERSION = 3;
+    public static final int CURRENT_VERSION = 4;
 
     /** Commands that must stay direct single-click leaves even if server tab-complete returns tokens. */
     public static final Set<String> LEAF_ONLY_ROOTS = Set.of(
-            "помахать", "хлопать", "смеяться", "обнять", "секс", "плюнуть", "пописать"
+            "помахать", "смеяться", "обнять", "секс", "плюнуть", "пописать"
     );
 
     public int configVersion = 1;
@@ -70,7 +70,10 @@ public final class EmoteConfig {
                         EmoteEntry.leaf("pose_2", "Славить солнце", "поза славить_солнце", "rec_sun"),
                         EmoteEntry.leaf("pose_3", "Четвереньки", "поза четвереньки", "rec_fours")
                 )),
-                EmoteEntry.leaf("clap", "Хлопать", "хлопать", "rec_clap"),
+                EmoteEntry.group("clap", "Хлопать", "хлопать", "rec_clap", List.of(
+                        EmoteEntry.leaf("clap_1", "Искренне", "хлопать искренне", "rec_clap"),
+                        EmoteEntry.leaf("clap_2", "Саркастично", "хлопать саркастично", "rec_clap_sarcastic")
+                )),
                 EmoteEntry.leaf("laugh", "Смеяться", "смеяться", "laugh"),
                 EmoteEntry.duoLeaf("hug", "Обнять", "обнять", "hug"),
                 EmoteEntry.duoLeaf("sex", "Секс", "секс", "flirt"),
